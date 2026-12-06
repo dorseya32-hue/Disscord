@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Public community profile for a Disscord user without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_.]+$" },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["online", "idle", "dnd", "offline"] },
+        "bio": { "type": "string", "maxLength": 160 },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "prestige": { "type": "number" },
+        "clanTag": { "type": "string", "maxLength": 5 },
+        "clanColor": { "type": "string", "enum": ["none", "blurple", "emerald", "amber", "crimson", "violet", "cyan"] },
+        "avatarFrame": { "type": "string", "enum": ["none", "blurple", "emerald", "amber", "crimson", "prism"] },
+        "bannerTheme": { "type": "string", "enum": ["slate", "indigo", "emerald", "sunset", "crimson", "aurora"] },
+        "profileTitle": { "type": "string", "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "avatarUrl", "status", "bio", "updatedAt"]
+    },
+    "JoinedServer": {
+      "title": "JoinedServer",
+      "description": "Lightweight index of servers a user has joined.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "iconUrl": { "type": "string", "maxLength": 500 },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "name", "iconUrl", "joinedAt"]
+    },
+    "Server": {
+      "title": "Server",
+      "description": "A Disscord community server (creatable only by app owner).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "iconUrl": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "inviteCode": { "type": "string", "minLength": 4, "maxLength": 16, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "iconUrl", "ownerId", "inviteCode", "isPublic", "createdAt"]
+    },
+    "Invite": {
+      "title": "Invite",
+      "description": "Invite code lookup mapping to a server.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 16, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "serverId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "serverName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "iconUrl": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["code", "serverId", "serverName", "iconUrl", "createdBy"]
+    },
+    "ServerMember": {
+      "title": "ServerMember",
+      "description": "Membership record inside a server.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["owner", "mod", "member"] },
+        "inviteCode": { "type": "string", "maxLength": 16 },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "inviteCode", "joinedAt"]
+    },
+    "ModApplication": {
+      "title": "ModApplication",
+      "description": "Moderator application submitted by a regular user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "reason": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "experience": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "avatarUrl", "reason", "experience", "status", "createdAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Text or voice channel within a server.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "type": { "type": "string", "enum": ["text", "voice"] },
+        "topic": { "type": "string", "maxLength": 120 },
+        "position": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "type", "topic", "position", "createdBy", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message inside a channel or DM thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "reactions": { "type": "object" },
+        "editedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "authorAvatar", "content", "reactions", "createdAt"]
+    },
+    "VoiceParticipant": {
+      "title": "VoiceParticipant",
+      "description": "Active participant in a voice/video call room.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "isMuted": { "type": "boolean" },
+        "isDeafened": { "type": "boolean" },
+        "isCameraOn": { "type": "boolean" },
+        "isScreenSharing": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "avatarUrl", "isMuted", "isDeafened", "isCameraOn", "isScreenSharing", "joinedAt"]
+    },
+    "DmThread": {
+      "title": "DmThread",
+      "description": "Private 1-on-1 Direct Message thread between two users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "participantA": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "participantB": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "participantIds": { "type": "array" },
+        "lastMessagePreview": { "type": "string", "maxLength": 120 },
+        "lastMessageAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantA", "participantB", "participantIds", "lastMessagePreview", "lastMessageAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Public Disscord user profiles with XP and level."
+    },
+    "/profiles/{userId}/joinedServers/{serverId}": {
+      "schema": { "$ref": "#/entities/JoinedServer" },
+      "description": "Servers joined by a specific user."
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/Invite" },
+      "description": "Invite code to server mapping."
+    },
+    "/servers/{serverId}": {
+      "schema": { "$ref": "#/entities/Server" },
+      "description": "Disscord servers."
+    },
+    "/servers/{serverId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/ServerMember" },
+      "description": "Server membership and role records."
+    },
+    "/servers/{serverId}/modApplications/{userId}": {
+      "schema": { "$ref": "#/entities/ModApplication" },
+      "description": "Moderator applications submitted by server members."
+    },
+    "/servers/{serverId}/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Text and voice channels inside a server."
+    },
+    "/servers/{serverId}/channels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside a server text channel."
+    },
+    "/servers/{serverId}/channels/{channelId}/voiceParticipants/{userId}": {
+      "schema": { "$ref": "#/entities/VoiceParticipant" },
+      "description": "Live participants in a server voice/video channel."
+    },
+    "/dmThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/DmThread" },
+      "description": "Private direct message threads between two users."
+    },
+    "/dmThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside a DM thread."
+    },
+    "/dmThreads/{threadId}/voiceParticipants/{userId}": {
+      "schema": { "$ref": "#/entities/VoiceParticipant" },
+      "description": "Live participants in a private DM voice/video call."
+    }
+  }
+}

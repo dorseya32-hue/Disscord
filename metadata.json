@@ -1,0 +1,6 @@
+{
+  "name": "Disscord",
+  "description": "Live multi-user community chat, direct messages, and simulated voice and video call rooms.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
